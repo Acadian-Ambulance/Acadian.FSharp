@@ -316,6 +316,11 @@ module Result =
         | Error e -> e |> action
         | _ -> ()
 
+    let bindError (f: 'error -> Result<'ok,'newerror>) (result_: Result<'ok,'error'>): Result<'ok, 'newerror> =
+      match result_ with
+      | Ok value -> Ok value
+      | Error err -> f err
+
 module Async =
     /// Apply an asynchronous transforming function to the result of an asynchronous computation.
     let inline bind f a = async {
