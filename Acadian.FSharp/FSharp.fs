@@ -316,7 +316,7 @@ module Result =
         | Error e -> e |> action
         | _ -> ()
 
-    let bindError (f: 'error -> Result<'ok,'newerror>) (result_: Result<'ok,'error'>): Result<'ok, 'newerror> =
+    let bindError (f: 'error -> Result<'newok,'newerror>) (result_: Result<'ok,'error'>): Result<'newok, 'newerror> =
       match result_ with
       | Ok value -> Ok value
       | Error err -> f err
